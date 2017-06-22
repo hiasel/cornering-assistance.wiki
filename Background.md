@@ -1,6 +1,8 @@
 ## Goal
 The goal of the proposed Cornering-Assistance-Application is to warn drivers ahead of upcoming dangerous curves via a smartphone application. When a driver approaches a dangerous curve, a smartphone application shall signal warnings and give assistance tips according to current conditions, for instance radius of the curve, weather conditions, etc.
 
+## Overview of the Architecture
+ ![](https://github.com/hiasel/cornering-assistance/blob/master/wiki_pictures/architecture.png)
 ## Components
 
 The project is split up into 3 main components:
@@ -37,7 +39,3 @@ Via a Web Application it is possible to influence the Detection algorithm and vi
 
 The Bounding Box can be set dynamically by specifying the number of characters that are used for geohashing. The larger the precision of the GeoHash, the smaller the bounding box will be. 
 The WebApplication is connected to the MongoDB Cluster. When a user changes parameters or rules, updates are stored in the Database. The Curve Detection running in AWS always uses the latest changes of the parameters and rules.
-
-## Overview of the Architecture
-
- ![](https://github.com/hiasel/cornering-assistance/blob/master/wiki_pictures/architecture.png)
