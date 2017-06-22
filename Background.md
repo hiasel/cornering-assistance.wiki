@@ -1,5 +1,42 @@
-The goal of the proposed Cornering-Assistance-Application is to warn drivers ahead of upcoming dangerous curves via a smartphone application. When a driver approaches a dangerous curve, a smartphone application shall signal warnings and give assitance tips according to current conditions, for instance radius of the curve, weather conditions, etc.
+## Goal
+The goal of the proposed Cornering-Assistance-Application is to warn drivers ahead of upcoming dangerous curves via a smartphone application. When a driver approaches a dangerous curve, a smartphone application shall signal warnings and give assistance tips according to current conditions, for instance radius of the curve, weather conditions, etc.
 
-On this page the idea & architecture are described shortly.
+## Components
+
+The project is split up into 3 main components:
+1. Android Application
+2. Local Cache
+3. AWS Lambda Analysis
+4. MongoDB Cache
+5. WebPortal
+
+## Idea of the algorithm
+
+#### 1. 
+The **Android Application** is responsibly for giving warnings to the user when a dangerous curve is ahead. Since the driver is moving, the application needs information about upcoming curves from the current location.
+As soon as the the smartphone reports new locations, the application checks if there are curves ahead.
+
+#### 2.
+Upcoming curves are stored in a local database using SQLite. On every location update, the local database is queried to find the curve that is closest to the current location.
+Curves are stored within a Bounding Box around the driver's current location. As long as the driver is moving within this Bounding Box, all calculations can be done locally. Only when the driver moves outside the Bounding Box, the Analysis component is queried for new curve information.
+
+#### 3. 
+Curve Information is received from the **Analysis component **that is implemented using **AWS Lambda**.
+As soon as a new location is arriving at AWS Lambda, curves are calculated around the driver's location.
+Based on the location of the driver, a Bounding Box is created. Curves are only calculated within this Bounding Box. To calculate curves, Map data from OpenStreetMap is queried within the Bounding Box using Overpass API (http://wiki.openstreetmap.org/wiki/Overpass_API).
+To avoid that Bounding Boxes are overlapping, the boxes are calculated based on GeoHashes(https://en.wikipedia.org/wiki/Geohash). Every GeoHashed location, depending on the chosen precision, is covered by a fixed Bounding Box.
+
+#### 4.
+To reduce queries to OpenStreetMaps and serve requests faster, curve information is cached to a MongoDB Database. For this project a (free) cluster has been setup using AtlasDB (https://www.mongodb.com/cloud/atlas).
+
+#### 5.
+Via a Web Application it is possible to influence the Detection algorithm and visualize detected curves on a map. For instance it is possible to declare when (i.e. how many meters before the curve) the application shall report warnings. It is also possible to classify curves into three categories:
+* dangerous
+* medium
+* easy 
+The Bounding Box can be set dynamically by specifying the number of characters that are used for geohashing. The larger the precision of the GeoHash, the smaller the bounding box will be. 
+The WebApplication is connected to the MongoDB Cluster. When a user changes parameters or rules, updates are stored in the Database. The Curve Detection running in AWS always uses the latest changes of the parameters and rules.
+
+## Overview of the Architecture
 
  
