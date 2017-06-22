@@ -39,4 +39,4 @@ The WebApplication is connected to the MongoDB Cluster. When a user changes para
 
 ## Overview of the Architecture
 
- 
+ ![](https://github.com/hiasel/cornering-assistance/blob/master/wiki_pictures/architecture.png)
