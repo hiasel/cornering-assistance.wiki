@@ -44,7 +44,7 @@ cd android
 
 7.) Install the .apk to any Android phone, tablet or emulator
 
-### 2. Setting the AWS Lambda Function
+### 2. Setting up the AWS Lambda Function
 
 1.)
 ```
