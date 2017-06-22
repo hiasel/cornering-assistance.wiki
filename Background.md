@@ -33,7 +33,8 @@ To reduce queries to OpenStreetMaps and serve requests faster, curve information
 Via a Web Application it is possible to influence the Detection algorithm and visualize detected curves on a map. For instance it is possible to declare when (i.e. how many meters before the curve) the application shall report warnings. It is also possible to classify curves into three categories:
 * dangerous
 * medium
-* easy 
+* easy
+
 The Bounding Box can be set dynamically by specifying the number of characters that are used for geohashing. The larger the precision of the GeoHash, the smaller the bounding box will be. 
 The WebApplication is connected to the MongoDB Cluster. When a user changes parameters or rules, updates are stored in the Database. The Curve Detection running in AWS always uses the latest changes of the parameters and rules.
 
