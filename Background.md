@@ -23,10 +23,17 @@ Upcoming curves are stored in a local database using SQLite. On every location u
 Curves are stored within a Bounding Box around the driver's current location. As long as the driver is moving within this Bounding Box, all calculations can be done locally. Only when the driver moves outside the Bounding Box, the Analysis component is queried for new curve information.
 
 #### 3. 
-Curve Information is received from the **Analysis component **that is implemented using **AWS Lambda**.
+Curve Information is received from the Analysis componentthat is implemented using **AWS Lambda**.
 As soon as a new location is arriving at AWS Lambda, curves are calculated around the driver's location.
 Based on the location of the driver, a Bounding Box is created. Curves are only calculated within this Bounding Box. To calculate curves, Map data from OpenStreetMap is queried within the Bounding Box using Overpass API (http://wiki.openstreetmap.org/wiki/Overpass_API).
-To avoid that Bounding Boxes are overlapping, the boxes are calculated based on GeoHashes(https://en.wikipedia.org/wiki/Geohash). Every GeoHashed location, depending on the chosen precision, is covered by a fixed Bounding Box.
+
+##### Bounding Box
+To avoid that Bounding Boxes are overlapping, the boxes are calculated based on GeoHashes(See: https://en.wikipedia.org/wiki/Geohash). Every GeoHashed location, depending on the chosen precision, is covered by a fixed Bounding Box. 
+The Bounding Box of a GeoHash is calculated using https://github.com/kungfoo/geohash-java.
+
+##### Curve Detection
+OverpassAPI requests deliver results in the form of multiples Ways (
+
 
 #### 4.
 To reduce queries to OpenStreetMaps and serve requests faster, curve information is cached to a MongoDB Database. For this project a (free) cluster has been setup using AtlasDB (https://www.mongodb.com/cloud/atlas).
