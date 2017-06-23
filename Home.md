@@ -8,3 +8,8 @@ This mini-project "Cornering-Assistance-Application" warns drivers ahead of upco
 * [Background](https://github.com/hiasel/cornering-assistance/wiki/Background)
 * [Code & Installation](https://github.com/hiasel/cornering-assistance/wiki/Code-&-Installation)
 * [Screenshots](https://github.com/hiasel/cornering-assistance/wiki/Screenshots)
+
+## Demo
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=fKtauBWlAHo
+" target="_blank"><img src="http://img.youtube.com/vi/fKtauBWlAHo/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
