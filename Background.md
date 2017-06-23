@@ -32,8 +32,12 @@ To avoid that Bounding Boxes are overlapping, the boxes are calculated based on 
 The Bounding Box of a GeoHash is calculated using https://github.com/kungfoo/geohash-java.
 
 ##### Curve Detection
-OverpassAPI requests deliver results in the form of multiples Ways (
-
+Every road queried from OverpassAPI is stored as a **Way** (http://wiki.openstreetmap.org/wiki/Way).
+Each Way consists of multiple **Nodes**. A node contains latitude and longitude.
+To detect curves, all nodes of a way are iterated as a sequence of three connecting nodes A-B-C that make up a triangle. The lines A-B and B-C form two segments. For each segment, bearings (=the direction the segment is heading in degrees between 0°-359°) can be calculated.
+If the bearing between two consecutive segments exceeds a specific threshold (for instance 3°), the segments are forming a curve. Otherwise the two segments are straight to each other.
+Using this technique it is possible to detect curves and calculate properties such as radius or length.
+A similar technique is described in detail here: http://roadcurvature.com/technology/
 
 #### 4.
 To reduce queries to OpenStreetMaps and serve requests faster, curve information is cached to a MongoDB Database. For this project a (free) cluster has been setup using AtlasDB (https://www.mongodb.com/cloud/atlas).
