@@ -5,7 +5,7 @@ The goal of the proposed Cornering-Assistance-Application is to warn drivers ahe
  ![](https://github.com/hiasel/cornering-assistance/blob/master/wiki_pictures/architecture.png)
 ## Components
 
-The project is split up into 3 main components:
+The project is split up into 5 main components:
 1. Android Application
 2. Local Cache
 3. AWS Lambda Analysis
